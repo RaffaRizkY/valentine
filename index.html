@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Natasya 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+    
+    <style>
+        :root { --primary: #ff3366; --text: #fff0f5; }
+        body {
+            margin: 0; padding: 0; font-family: 'Montserrat', sans-serif;
+            height: 100vh; overflow: hidden; display: flex;
+            justify-content: center; align-items: center; text-align: center; color: var(--text);
+            /* BACKGROUND PERSONAL */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(255, 77, 109, 0.4)), url('natasya-bg.jpg');
+            background-size: cover; background-position: center;
+        }
+        .container {
+            width: 85%; max-width: 400px; background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); padding: 30px 20px; border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .section { display: none; animation: fadeIn 1s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 10px; }
+        #typing-text { font-size: 1.1rem; line-height: 1.8; min-height: 150px; font-weight: 300; margin-bottom: 20px; }
+        input { padding: 15px; border-radius: 50px; border: none; width: 80%; text-align: center; margin-top: 20px; }
+        button {
+            background: var(--primary); color: white; border: none; padding: 15px 40px;
+            border-radius: 50px; font-size: 1.1rem; margin-top: 10px; cursor: pointer; font-weight: 600;
+        }
+        .rose { font-size: 100px; animation: bloom 3s infinite alternate; }
+        @keyframes bloom { 0% { transform: scale(0.9); } 100% { transform: scale(1.1); } }
+        .btn-group { margin-top: 30px; display: flex; justify-content: center; gap: 15px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="lagu-kita.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="page1" class="section active">
+            <h1>The Gate 🔒</h1>
+            <p>Hanya pemilik hati yang tau kuncinya.</p>
+            <input type="text" id="passInput" placeholder="Ketik tanggal jadian kita...">
+            <br>
+            <button onclick="checkPass()">Masuk 🤍</button>
+        </div>
+
+        <div id="page2" class="section">
+            <h1>Dear Natasya...</h1>
+            <div id="typing-text"></div>
+            <button id="btnLanjut2" style="display:none;" onclick="nextPage(3)">Lanjut 🌹</button>
+        </div>
+
+        <div id="page3" class="section">
+            <h1>Janji Aku 🤍</h1>
+            <div class="rose">🌹</div>
+            <p>Sama kayak bunga ini, aku janji bakal terus jagain kamu biar tetep mekar. 🤍</p>
+            <button onclick="nextPage(4)">Terakhir 👉</button>
+        </div>
+
+        <div id="page4" class="section">
+            <h1>Natasya Sayang...</h1>
+            <p>Maukah kamu jadi Valentine-ku hari ini, besok, dan selamanya? 🥺🤍</p>
+            <div class="btn-group">
+                <button onclick="finish()">MAU BANGET! 😍</button>
+                <button id="btnNo" onmouseover="kabur()" onclick="kabur()">GAK MAU 😝</button>
+            </div>
+        </div>
+
+        <div id="page5" class="section">
+            <h1>You Are My Everything! 🤍✨</h1>
+            <p>makasih udah sekuat ini menghadapi badai yang lagi datang. jangan pernah ngerasa sendirian lagi ya, karena ada aku yang bakal selalu pasang badan buat kamu.</p>
+            <p>I'm yours forever. 🤍</p>
+        </div>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            const music = document.getElementById('bgMusic');
+            if (pass.toLowerCase().includes("19 januari 2026") || pass.toLowerCase().includes("19 jan")) {
+                document.getElementById('page1').classList.remove('active');
+                document.getElementById('page2').classList.add('active');
+                music.play();
+                startTyping();
+            } else { alert("Salah sayang, coba inget lagi! 😜"); }
+        }
+
+        function startTyping() {
+            new Typewriter('#typing-text', { delay: 55 })
+                .typeString('<span style="font-size: 1.2rem; font-weight: bold;">Hai Cantik... 🤍</span><br><br>')
+                .pauseFor(800)
+                .typeString('Valentine kali ini kita mungkin cuma bisa lewat layar, tapi percayalah, perasaanku ke kamu nggak terbatas ruang dan waktu.')
+                .pauseFor(500)
+                .typeString('<br>Terima kasih ya sudah jadi bagian terindah dalam hidupku. Jangan pernah merasa sendiri, karena doaku dan sayangnya aku selalu ada di sampingmu, menjagamu dari jauh</strong><br><br>')
+                .pauseFor(800)
+                .typeString('Selama ada aku, kamu gak akan pernah sendirian hadapin badai itu. 🤍')
+                .callFunction(() => { document.getElementById('btnLanjut2').style.display = 'inline-block'; })
+                .start();
+        }
+
+        function nextPage(n) {
+            document.querySelectorAll('.section').forEach(e => e.classList.remove('active'));
+            document.getElementById('page'+n).classList.add('active');
+        }
+
+        function kabur() {
+            const b = document.getElementById('btnNo');
+            b.style.position = 'fixed';
+            b.style.left = Math.random()*(window.innerWidth-100)+'px';
+            b.style.top = Math.random()*(window.innerHeight-100)+'px';
+        }
+
+        function finish() {
+            nextPage(5);
+            var end = Date.now() + 5000;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
